@@ -5,6 +5,7 @@ import {
 	ServiceItemKind,
 	ServicePart,
 	type Presentation,
+	type ProclaimLocalRemoteVersion,
 	type ServiceItemGrouping,
 } from './proclaim-types.js'
 
@@ -19,6 +20,7 @@ export enum LogLevel {
  * Event types for the ProclaimStatus object - emitted when the corresponding properties change
  */
 export interface ProclaimStatusEvents {
+	localRemoteVersion: ProclaimLocalRemoteVersion
 	onAir: boolean
 	configured: boolean
 	configValid: boolean
@@ -58,6 +60,7 @@ export class ProclaimStatus extends Emittery<ProclaimStatusEvents> {
 	#connected = false
 	#appCommandAPIAuthenticated = false
 	#onAir = false
+	#localRemoteVersion = { major: 0, minor: 0, build: 0, revision: 0 }
 
 	#sessionId = ''
 	#appCommandAPIAuthToken = ''
@@ -130,6 +133,17 @@ export class ProclaimStatus extends Emittery<ProclaimStatusEvents> {
 		if (this.#connected !== value) {
 			this.#connected = value
 			this.emit('connected', value)
+		}
+	}
+
+	get localRemoteVersion() {
+		return this.#localRemoteVersion
+	}
+
+	set localRemoteVersion(value: ProclaimLocalRemoteVersion) {
+		if (this.#localRemoteVersion !== value) {
+			this.#localRemoteVersion = value
+			this.emit('localRemoteVersion', value)
 		}
 	}
 
