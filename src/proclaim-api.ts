@@ -9,6 +9,7 @@ import {
 	type Presentation,
 	type PresentationStatus,
 	type ProclaimAppCommandAPIAuthResponse,
+	type ProclaimLocalRemoteVersion,
 	type ProclaimLocalWiFiAPIAuthResponse,
 	type ServiceItemGrouping,
 } from './proclaim-types.js'
@@ -117,8 +118,14 @@ export class ProclaimAPI {
 	private addEventListeners() {
 		// When we get connected to Proclaim, get an auth token if required
 		this.#status.on('connected', async ({ data }) => {
-			if (data && this.authRequired) {
-				await this.getAppCommandAPIAuthToken()
+			if (data) {
+				this.#status.localRemoteVersion = await this.getLocalRemoteVersion()
+
+				if (this.authRequired) {
+					await this.getAppCommandAPIAuthToken()
+				}
+			} else {
+				this.#status.localRemoteVersion = { major: 0, minor: 0, build: 0, revision: 0 }
 			}
 		})
 
@@ -693,6 +700,52 @@ export class ProclaimAPI {
 			return false
 		}
 		return true
+	}
+
+	async getLocalRemoteVersion(): Promise<ProclaimLocalRemoteVersion> {
+		const url = `http://${this.#ip}:52195`
+		try {
+			const { statusCode, body } = await request(url, {
+				method: 'GET',
+				headers: {
+					'content-type': 'application/json',
+				},
+			})
+
+			if (statusCode !== 200) {
+				this.#status.emit('log', {
+					level: LogLevel.ERROR,
+					message: `Unable to get Local Wi-Fi API version: ${statusCode}`,
+				})
+				return {
+					major: 0,
+					minor: 0,
+					build: 0,
+					revision: 0,
+				}
+			}
+
+			const data = await body.text()
+			const version = data.match(/(?<major>\d+)(?:\.(?<minor>\d+))(?:\.(?<build>\d+))(?:\.(?<revision>\d+))/)
+			return {
+				major: parseInt(version?.groups?.major || '0'),
+				minor: parseInt(version?.groups?.minor || '0'),
+				build: parseInt(version?.groups?.build || '0'),
+				revision: parseInt(version?.groups?.revision || '0'),
+			}
+		} catch (error) {
+			this.#status.emit('log', {
+				level: LogLevel.ERROR,
+				message: `Error getting Local Wi-Fi API version`,
+				error: error as Error,
+			})
+			return {
+				major: 0,
+				minor: 0,
+				build: 0,
+				revision: 0,
+			}
+		}
 	}
 
 	/**

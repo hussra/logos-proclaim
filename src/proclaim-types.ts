@@ -13,6 +13,13 @@ export interface ProclaimLocalWiFiAPIAuthResponse {
 	connectionId: string
 }
 
+export interface ProclaimLocalRemoteVersion {
+	major: number
+	minor: number
+	build: number
+	revision: number
+}
+
 /**
  * Aspect ratio options
  */
