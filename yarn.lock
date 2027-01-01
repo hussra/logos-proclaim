@@ -155,7 +155,7 @@ __metadata:
     husky: "npm:^9.1.7"
     lint-staged: "npm:^17.6.3"
     prettier: "npm:^3.10.2"
-    rimraf: "npm:^6.1.4"
+    rimraf: "npm:^6.1.7"
     typescript: "npm:^6.0.3"
     typescript-eslint: "npm:^8.74.0"
     undici: "npm:^8.14.1"
@@ -653,7 +653,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:^15.0.14":
+"glob@npm:^15.0.19":
   version: 15.0.20
   resolution: "glob@npm:15.0.20"
   dependencies:
@@ -931,15 +931,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rimraf@npm:^6.1.4":
-  version: 6.1.4
-  resolution: "rimraf@npm:6.1.4"
+"rimraf@npm:^6.1.7":
+  version: 6.1.7
+  resolution: "rimraf@npm:6.1.7"
   dependencies:
-    glob: "npm:^14.0.3"
+    glob: "npm:^15.0.19"
     package-json-from-dist: "npm:^1.0.1"
   bin:
     rimraf: dist/esm/bin.mjs
-  checksum: 10c0/ccad0545c95a76aebe3b1120bc87b2fbc724c81ead08986dce56f28b6579db50a17b557dc813ed2e0f69915e6c2bbf667d294fec8215fc41902d0edd10ad6fbf
+  checksum: 10c0/f2b8160fe5c8815e4f720aa683179b27158dd57f950c17f0beee60781b6de5bf2cb4a3e4e16348bbb1a12c983056e2713580a6767fc26d7d8141bbb1bfaf8dc6
   languageName: node
   linkType: hard
 
